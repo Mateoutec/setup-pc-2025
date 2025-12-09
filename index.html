@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración PC Master Race</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Orbitron', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-blue': '#00f3ff',
+                        'neon-purple': '#bc13fe',
+                        'dark-bg': '#0f172a',
+                        'card-bg': '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0e14;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 25%);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(188, 19, 254, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(188, 19, 254, 0.3);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #00f3ff 0%, #bc13fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-gray-300 font-body min-h-screen p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-6xl mx-auto mb-12 text-center relative z-10">
+        <div class="inline-block p-2 px-4 rounded-full bg-indigo-900/30 border border-indigo-500/30 mb-4 text-indigo-300 text-sm font-semibold tracking-wider uppercase animate-pulse">
+            Proyecto PC High-End 2025
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-2 tracking-tight">
+            La Bestia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600">AM5</span>
+        </h1>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+            Configuración optimizada para Edición 3D, Inteligencia Artificial y Gaming 4K.
+        </p>
+    </header>
+
+    <!-- Summary Stats -->
+    <div class="max-w-6xl mx-auto mb-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 text-center">
+            <i class="fas fa-microchip text-2xl text-cyan-400 mb-2"></i>
+            <div class="text-sm text-gray-500">Procesador</div>
+            <div class="text-white font-bold">Ryzen 9 9950X3D</div>
+        </div>
+        <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 text-center">
+            <i class="fas fa-memory text-2xl text-purple-400 mb-2"></i>
+            <div class="text-sm text-gray-500">Memoria RAM</div>
+            <div class="text-white font-bold">64 GB DDR5</div>
+        </div>
+        <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 text-center">
+            <i class="fas fa-hdd text-2xl text-pink-400 mb-2"></i>
+            <div class="text-sm text-gray-500">Almacenamiento</div>
+            <div class="text-white font-bold">4 TB NVMe Gen4</div>
+        </div>
+        <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800 text-center border-b-4 border-b-green-500">
+            <i class="fas fa-wallet text-2xl text-green-400 mb-2"></i>
+            <div class="text-sm text-gray-500">Inversión Total</div>
+            <div class="text-white font-bold text-xl" id="total-price">S/ 0.00</div>
+        </div>
+    </div>
+
+    <!-- Components Grid -->
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="components-grid">
+        <!-- Cards will be injected here by JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto mt-16 text-center border-t border-gray-800 pt-8 pb-8">
+        <p class="text-gray-500 text-sm">
+            Precios referenciales basados en el mercado local (Perú).
+        </p>
+        <button onclick="window.print()" class="mt-4 px-6 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors text-sm font-semibold">
+            <i class="fas fa-print mr-2"></i> Imprimir / Guardar PDF
+        </button>
+    </footer>
+
+    <script>
+        // Data Source
+        const components = [
+            {
+                type: "Placa Madre",
+                icon: "fa-chess-board",
+                name: "ASUS ROG Crosshair X670E Hero",
+                spec: "AM5, X670E, DDR5",
+                desc: "Base de la PC. Preparada para Ryzen 9000 y PCIe 5.0.",
+                price: 2475.00,
+                store: "Importaciones Impacto",
+                color: "text-red-500"
+            },
+            {
+                type: "Procesador (CPU)",
+                icon: "fa-microchip",
+                name: "AMD Ryzen 9 9950X3D",
+                spec: "16 Núcleos / 32 Hilos",
+                desc: "Con 3D V-Cache. El rey para Gaming, Edición 3D e IA.",
+                price: 2777.04,
+                store: "Compu & Vision",
+                color: "text-orange-500"
+            },
+            {
+                type: "Memoria RAM",
+                icon: "fa-memory",
+                name: "V-Color Manta TUF Gaming EXPO",
+                spec: "64 GB (2×32) 6400 MHz",
+                desc: "Multitarea pesada y perfil EXPO optimizado para AMD.",
+                price: 1703.16,
+                store: "Compu & Vision",
+                color: "text-yellow-400"
+            },
+            {
+                type: "Almacenamiento",
+                icon: "fa-hard-drive",
+                name: "Samsung 990 PRO",
+                spec: "4 TB NVMe PCIe 4.0",
+                desc: "Velocidad extrema para sistema, juegos y proyectos grandes.",
+                price: 1504.80,
+                store: "Compu & Vision",
+                color: "text-blue-400"
+            },
+            {
+                type: "Tarjeta de Video",
+                icon: "fa-gamepad",
+                name: "Reserva para RTX 5080",
+                spec: "Futura Actualización",
+                desc: "El case y la fuente están listos para soportarla.",
+                price: 0,
+                store: "Pendiente",
+                color: "text-green-400"
+            },
+            {
+                type: "Fuente de Poder",
+                icon: "fa-plug",
+                name: "MSI MAG A1000GL PCIe5",
+                spec: "1000 W 80+ Gold ATX 3.1",
+                desc: "Modular, preparada para GPUs PCIe 5.0 modernas.",
+                price: 570.00,
+                store: "MercadoLibre (JORMANN110)",
+                color: "text-yellow-600"
+            },
+            {
+                type: "Refrigeración",
+                icon: "fa-snowflake",
+                name: "Lian Li Galahad AIO 360 RGB",
+                spec: "Líquida 360mm",
+                desc: "Mantiene el Ryzen 9 frío bajo uso intenso.",
+                price: 530.10,
+                store: "Compu & Vision",
+                color: "text-cyan-300"
+            },
+            {
+                type: "Gabinete (Case)",
+                icon: "fa-box",
+                name: "Corsair 5000D Airflow",
+                spec: "Mid Tower ATX",
+                desc: "Excelente flujo de aire, espacio para AIO 360 y RTX 5080.",
+                price: 376.20,
+                store: "Compu & Vision",
+                color: "text-gray-400"
+            },
+            {
+                type: "Monitor",
+                icon: "fa-desktop",
+                name: "MSI MAG 275UPD E14",
+                spec: "27″ 4K UHD 144 Hz IPS",
+                desc: "Dual Mode. Alta resolución para trabajo y fluidez gaming.",
+                price: 1199.00,
+                store: "Falabella (Innova Cercad)",
+                color: "text-purple-500"
+            }
+        ];
+
+        // Render Function
+        const grid = document.getElementById('components-grid');
+        let totalCost = 0;
+
+        components.forEach(item => {
+            totalCost += item.price;
+
+            const card = document.createElement('div');
+            card.className = "glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group";
+
+            card.innerHTML = `
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <i class="fas ${item.icon} text-8xl ${item.color}"></i>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center border border-gray-700">
+                            <i class="fas ${item.icon} ${item.color}"></i>
+                        </div>
+                        <span class="text-xs font-bold tracking-wider text-gray-400 uppercase">${item.type}</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white leading-tight mb-1 group-hover:text-cyan-300 transition-colors">${item.name}</h3>
+                    <p class="text-sm text-cyan-500 font-mono mb-3">${item.spec}</p>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 border-l-2 border-gray-700 pl-3">
+                        ${item.desc}
+                    </p>
+                </div>
+
+                <div class="mt-auto pt-4 border-t border-gray-700/50 flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-xs text-gray-500 mb-1">Tienda</span>
+                        <div class="flex items-center gap-1 text-xs font-semibold text-gray-300 bg-gray-800 px-2 py-1 rounded">
+                            <i class="fas fa-shop text-gray-500"></i> ${item.store}
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-500 block">Precio aprox.</span>
+                        <span class="text-xl font-display font-bold price-tag">
+                            ${item.price > 0 ? 'S/ ' + item.price.toLocaleString('es-PE', {minimumFractionDigits: 2}) : 'Pendiente'}
+                        </span>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Update Total
+        document.getElementById('total-price').innerText = "S/ " + totalCost.toLocaleString('es-PE', {minimumFractionDigits: 2});
+
+    </script>
+</body>
+</html>
